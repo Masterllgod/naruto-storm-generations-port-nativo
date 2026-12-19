@@ -1,280 +1,283 @@
 <div align="center">
 
-<img src="docs/screenshots/icone.png" alt="Ícone" width="128">
+<img src="docs/screenshots/icone.png" alt="Icon" width="128">
 
-# 🏜️ Naruto Shippuden: Ultimate Ninja Storm Generations — Port Nativo
+# 🏜️ Naruto Shippuden: Ultimate Ninja Storm Generations — Native Port
 
-**O jogo de Xbox 360 rodando nativamente no Android (ARM64) e no PC (Windows x64), sem emulador de CPU.**
+**The Xbox 360 game running natively on Android (ARM64) and PC (Windows x64), with no CPU emulator.**
 
 ![Android](https://img.shields.io/badge/Android-11%2B-3DDC84?logo=android&logoColor=white)
 ![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6?logo=windows&logoColor=white)
-![Arquitetura](https://img.shields.io/badge/arm64--v8a-64%20bits-orange)
-![Gráficos](https://img.shields.io/badge/Vulkan-1.1-AC162C?logo=vulkan&logoColor=white)
-![Versão](https://img.shields.io/badge/vers%C3%A3o-0.4.16-blue)
+![Architecture](https://img.shields.io/badge/arm64--v8a-64--bit-orange)
+![Graphics](https://img.shields.io/badge/Vulkan-1.1-AC162C?logo=vulkan&logoColor=white)
+![Version](https://img.shields.io/badge/version-0.4.16-blue)
 
-[**⬇️ Baixar (Android e PC)**](../../releases/latest) · [Requisitos](#-requisitos) · [Instalação](#-instalação) · [Configurações](#%EF%B8%8F-configurações) · [Perguntas](#-perguntas-frequentes)
+[**⬇️ Android (Portuguese menu)**](https://github.com/Masterllgod/naruto-storm-generations-port-nativo/releases/latest) · [**⬇️ PC in English (v0.3.5)**](windows/NarutoStormGenerations-v0.3.5-windows-x64-english.zip) · [Requirements](#-requirements) · [Installation](#-installation) · [Settings](#%EF%B8%8F-settings) · [FAQ](#-frequently-asked-questions)
 
-<img src="docs/screenshots/menu.jpg" alt="Menu inicial" width="90%">
+<img src="docs/screenshots/menu.jpg" alt="Start menu" width="90%">
 
 </div>
 
 ---
 
-## 📖 Sobre
+## 📖 About
 
-Este port **não é um emulador de Xbox 360**. O executável do jogo (`default.xex`) foi **recompilado estaticamente** de PowerPC para ARM64 (celular) e x86-64 (PC): o resultado é código nativo, que roda direto no processador. Desde a v0.4.0 a parte gráfica usa o **shadowZero**, um renderizador nativo que pega os comandos Direct3D do jogo e desenha direto em Vulkan, sem emular a GPU do Xbox 360: o jogo fica bem mais leve e a resolução interna vai de **360p até 4K**. Em celulares cuja GPU não tem o que o shadowZero precisa, o app usa sozinho o backend Vulkan do Xenia, como nas versões anteriores.
+This port **is not an Xbox 360 emulator**. The game's executable (`default.xex`) was **statically recompiled** from PowerPC to ARM64 (phones) and x86-64 (PC): the result is native code that runs directly on the processor. Since v0.4.0, graphics are handled by **shadowZero**, a native renderer that takes the game's Direct3D commands and draws them directly in Vulkan, without emulating the Xbox 360 GPU: the game runs much lighter, and the internal resolution goes from **360p up to 4K**. On phones whose GPU lacks what shadowZero needs, the app automatically uses Xenia's Vulkan backend, as in earlier versions.
 
 > [!IMPORTANT]
-> **O APK e o pacote de PC não contêm nenhum arquivo do jogo.** Você precisa da sua **própria cópia** de *Naruto Shippuden: Ultimate Ninja Storm Generations* para Xbox 360, na versão indicada em [Versão do jogo](#-versão-do-jogo-obrigatória).
+> **The APK and the PC package contain no game files.** You need your **own copy** of *Naruto Shippuden: Ultimate Ninja Storm Generations* for Xbox 360, in the version listed under [Game version](#-game-version-required).
 
-### ✨ Destaques
+> [!NOTE]
+> This is an unofficial English version of [Masterllgod's port](https://github.com/Masterllgod/naruto-storm-generations-port-nativo). The PC download here is the original v0.3.5 build with its menu text changed to English; nothing else in the program was changed. The Android app and the original downloads are still in Portuguese, so this README also gives the Portuguese labels in parentheses.
 
-- **Lutas a 30 FPS** (o limite do próprio jogo), com o **renderizador nativo shadowZero** (Direct3D → Vulkan).
-- **Resolução interna de 360p, 480p, 720p, 900p, 1080p, 2K e 4K** (padrão 480p). A **900p** é quase a nitidez do 1080p com bem menos peso na GPU.
-- **Brilho e cores iguais aos do Xbox 360**, abertura em vídeo e logos como no console.
-- **⚡ Modo desempenho:** tira as sombras **na resolução que você escolher**.
-- **FPS escolhido no menu:** 20, 24 ou 30, com a lógica do jogo no tempo certo (sem câmera lenta).
-- **Antisserrilhado FXAA e FXAA+** e **escala FSR 1.0 / CAS** da AMD, que podem ser ligados e desligados.
-- **Controles na tela no estilo dos jogos de Naruto para celular:** losango Y/X/B/A igual ao do controle, selos coloridos com a letra de cada botão, LT/RT/LB/RB, START e SELECT escritos, o botão **DESPERTAR** e os atalhos de **jutsu**, **jutsu secreto** e **avanço**.
-- **Dois controles:** o primeiro controle que conecta é o **jogador 1** e o segundo é o **jogador 2**, sozinhos. Em **MAPEAR** dá para trocar os botões de cada um (**Controle 1** e **Controle 2**), se quiser; sem mapear, os dois usam o padrão.
-- **Controle físico automático:** plugou um controle, os botões da tela somem; tirou, eles voltam. Pelo emblema do Shadow no canto da tela dá para **editar os botões** ou usar **toque + controle** juntos.
-- **Volta do segundo plano sem fechar:** bloquear a tela ou trocar de app e voltar não derruba mais o jogo.
-- **Gerar quadros (AMD FG):** Off / 2x / 3x / 4x. O jogo roda a 30 FPS e a tela recebe 60, 90 ou 120 quadros por segundo. Modo **Desempenho** (leve, o mesmo do Storm 4 de PC) ou **Qualidade**, e **Tela (Hz)** Auto / 60 / 90 / 120. Feito sobre o fluxo óptico da AMD adaptado para celular (Mali, Adreno e Xclipse), sem arquivo externo.
-- **Sem congelamentos no ARM:** corrigido o anel de comandos da GPU que travava o jogo depois de alguns minutos (às vezes com o erro `0x0BADF00D`) em celulares e tablets.
-- **Android 11 e 12:** o app não fecha mais ao abrir com a internet ligada.
-- **Atualização automática:** ao abrir o menu, o app avisa quando sai versão nova aqui no GitHub e já baixa e instala (a partir da v0.4.0; quem tem a v0.3.x atualiza na mão uma vez).
-- **Drivers de GPU customizados (Turnip)** em celulares **Snapdragon**, importados direto pelo menu.
-- **Painel de desempenho:** FPS, resolução e uso de CPU, GPU e RAM. Pode ser arrastado pela tela ou recolhido.
-- **Modo 16:9 ou esticado** para a tela inteira.
-- Menu inicial animado com tema do **Gaara** 🏜️: lua cheia, dunas e o vórtice de areia em volta do 愛.
-- **Versão de PC** com janela ou tela cheia, teclado e controles de Xbox ou PlayStation.
+### ✨ Highlights
 
-## 📸 Capturas
+- **Fights at 30 FPS** (the game's own limit), with the **native shadowZero renderer** (Direct3D → Vulkan).
+- **Internal resolution of 360p, 480p, 720p, 900p, 1080p, 2K and 4K** (480p by default). **900p** is nearly as sharp as 1080p with far less GPU load.
+- **Brightness and colors matching the Xbox 360**, with the video intro and logos as on the console.
+- **⚡ Performance mode:** removes shadows **at whatever resolution you choose**.
+- **FPS selectable in the menu:** 20, 24 or 30, with game logic running at the right speed (no slow motion).
+- **FXAA and FXAA+ anti-aliasing** and AMD **FSR 1.0 / CAS scaling**, which can be turned on and off.
+- **On-screen controls in the style of Naruto mobile games:** a Y/X/B/A diamond just like the controller's, colored badges with each button's letter, LT/RT/LB/RB, labeled START and SELECT, the **AWAKENING** (**DESPERTAR**) button, and shortcuts for **jutsu**, **secret jutsu** and **dash**.
+- **Two controllers:** the first controller to connect is **player 1** and the second is **player 2**, automatically. Under **MAP** (**MAPEAR**) you can change each one's buttons (**Controller 1** and **Controller 2**) if you like; without mapping, both use the defaults.
+- **Automatic physical controller support:** plug in a controller and the on-screen buttons disappear; unplug it and they come back. From the Shadow emblem in the corner of the screen you can **edit the buttons** or use **touch + controller** together.
+- **Returns from the background without closing:** locking the screen or switching apps and coming back no longer crashes the game.
+- **Frame generation (AMD FG):** Off / 2x / 3x / 4x. The game runs at 30 FPS and the screen receives 60, 90 or 120 frames per second. **Performance** mode (light, the same one used in Storm 4 on PC) or **Quality** mode, and **Screen (Hz)** set to Auto / 60 / 90 / 120. Built on AMD's optical flow, adapted for phones (Mali, Adreno and Xclipse), with no external files.
+- **No more freezes on ARM:** fixed the GPU command ring that locked up the game after a few minutes (sometimes with the error `0x0BADF00D`) on phones and tablets.
+- **Android 11 and 12:** the app no longer closes on launch when the internet is on.
+- **Automatic updates:** when the menu opens, the app tells you when a new version is out on GitHub, then downloads and installs it (from v0.4.0 onward; v0.3.x users need to update manually once).
+- **Custom GPU drivers (Turnip)** on **Snapdragon** phones, imported directly from the menu.
+- **Performance panel:** FPS, resolution, and CPU, GPU and RAM usage. It can be dragged around the screen or collapsed.
+- **16:9 or stretched mode** to fill the whole screen.
+- Animated start menu with a **Gaara** theme 🏜️: full moon, dunes and the sand vortex around the 愛.
+- **PC version** with windowed or fullscreen mode, keyboard, and Xbox or PlayStation controllers.
 
-| Tela de título | Luta |
+## 📸 Screenshots
+
+| Title screen | Fight |
 |:---:|:---:|
 | <img src="docs/screenshots/titulo.jpg" width="100%"> | <img src="docs/screenshots/luta.jpg" width="100%"> |
-| **Controles na tela** | **Outra arena** |
+| **On-screen controls** | **Another arena** |
 | <img src="docs/screenshots/controles.jpg" width="100%"> | <img src="docs/screenshots/luta-vale.jpg" width="100%"> |
-| **Menu no PC** | |
+| **PC menu** | |
 | <img src="docs/screenshots/menu-pc.jpg" width="100%"> | |
 
-## 📱 Requisitos
+## 📱 Requirements
 
 ### Android
 
-| | Mínimo | Recomendado |
+| | Minimum | Recommended |
 |---|---|---|
-| **Android** | 11 (API 30) | 13 ou mais novo |
-| **Processador** | ARM64 (arm64-v8a) | Snapdragon 8 Gen 1 / Dimensity 8000 ou superior |
-| **GPU** | Vulkan 1.1 | Mali-G710 / Adreno 730 ou superior |
-| **RAM** | 4 GB | 8 GB ou mais |
-| **Espaço** | ~6 GB (arquivos do jogo) | — |
+| **Android** | 11 (API 30) | 13 or newer |
+| **Processor** | ARM64 (arm64-v8a) | Snapdragon 8 Gen 1 / Dimensity 8000 or better |
+| **GPU** | Vulkan 1.1 | Mali-G710 / Adreno 730 or better |
+| **RAM** | 4 GB | 8 GB or more |
+| **Storage** | ~6 GB (game files) | — |
 
-Testado no **Poco X7 Pro** (Dimensity 8400 Ultra, Mali-G720) e no **Poco F3** (Snapdragon 870, Adreno 650).
+Tested on the **Poco X7 Pro** (Dimensity 8400 Ultra, Mali-G720) and the **Poco F3** (Snapdragon 870, Adreno 650).
 
 ### 🖥️ PC
 
-| | Mínimo | Recomendado |
+| | Minimum | Recommended |
 |---|---|---|
-| **Sistema** | Windows 10 64 bits | Windows 11 |
-| **Processador** | x86-64 com AVX | 4 núcleos ou mais |
-| **Placa de vídeo** | Vulkan 1.1 (drivers atualizados) | GTX 1060 / RX 580 ou superior (2K e 4K: RTX 3060 / RX 6700 ou superior) |
-| **RAM** | 4 GB | 8 GB ou mais |
+| **System** | Windows 10 64-bit | Windows 11 |
+| **Processor** | x86-64 with AVX | 4 cores or more |
+| **Graphics card** | Vulkan 1.1 (up-to-date drivers) | GTX 1060 / RX 580 or better (2K and 4K: RTX 3060 / RX 6700 or better) |
+| **RAM** | 4 GB | 8 GB or more |
 
-## 💿 Versão do jogo (obrigatória)
+## 💿 Game version (required)
 
-O port foi feito para **uma versão específica** do executável, a do **disco norte-americano** 🇺🇸🇨🇦. O código foi recompilado a partir deste arquivo, então o que vale é o `default.xex` ser **idêntico**: confira o hash abaixo.
+The port was made for **one specific version** of the executable, the one from the **North American disc** 🇺🇸🇨🇦. The code was recompiled from this file, so what matters is that your `default.xex` is **identical**: check the hash below.
 
-| Campo | Valor |
+| Field | Value |
 |---|---|
-| Jogo | Naruto Shippuden: Ultimate Ninja Storm Generations (Xbox 360) |
-| **Região do disco** | **América do Norte, NTSC-U** (pastas `NA` nos dados) |
+| Game | Naruto Shippuden: Ultimate Ninja Storm Generations (Xbox 360) |
+| **Disc region** | **North America, NTSC-U** (`NA` folders in the data) |
 | Title ID | `4E4D0842` |
 | Media ID | `05438F06` |
-| Versão do executável | `0.0.0.5` (base `0.0.0.5`) |
-| Trava de região do executável | NTSC-U e NTSC-J (sem PAL) |
+| Executable version | `0.0.0.5` (base `0.0.0.5`) |
+| Executable region lock | NTSC-U and NTSC-J (no PAL) |
 
-| Arquivo | Tamanho | SHA-1 | MD5 |
+| File | Size | SHA-1 | MD5 |
 |---|---|---|---|
-| `default.xex` | 11.120.640 bytes | `644359009af057b70fbdb0d48604222141416729` | `931f60becf8482617fefaf25ba23d856` |
+| `default.xex` | 11,120,640 bytes | `644359009af057b70fbdb0d48604222141416729` | `931f60becf8482617fefaf25ba23d856` |
 
 <details>
-<summary><b>Como conferir o hash</b></summary>
+<summary><b>How to check the hash</b></summary>
 
 - **Windows (PowerShell):** `Get-FileHash default.xex -Algorithm SHA1`
 - **Linux / macOS:** `sha1sum default.xex`
-- **Android:** qualquer app de "hash checker" da Play Store.
+- **Android:** any "hash checker" app from the Play Store.
 
 </details>
 
-### Estrutura da pasta do jogo
+### Game folder structure
 
-Extraia o disco e copie **a pasta inteira** para o celular. Ela precisa ter:
+Extract the disc and copy **the entire folder** to your phone. It must contain:
 
 ```
 Naruto Shippuden Ultimate Ninja Storm Generations/
-├── default.xex        ← executável (precisa bater com o hash acima)
+├── default.xex        ← executable (must match the hash above)
 ├── nxeart
 └── data/
-    ├── cpk/           ← dados do jogo (CRI)
-    ├── cpkAdx/        ← áudio
+    ├── cpk/           ← game data (CRI)
+    ├── cpkAdx/        ← audio
     ├── save/
     ├── sound/
     ├── system/
     └── ui/
 ```
 
-## 🚀 Instalação
+## 🚀 Installation
 
 ### Android
 
-1. Baixe o **APK** na página de [**Releases**](../../releases/latest) e instale. Talvez seja preciso permitir *"instalar apps de fontes desconhecidas"*.
-2. Copie a pasta do jogo para o celular, por exemplo `Armazenamento interno/Jogos/Naruto Storm Generations`.
-3. Abra o app e toque em **ESCOLHER PASTA**.
-4. Permita o **acesso a todos os arquivos**: o jogo lê os dados direto da pasta, sem copiar nada.
-5. Escolha a pasta que contém o `default.xex`.
-6. Ajuste as configurações e toque em **JOGAR** 🏜️
+1. Download the **APK** from the [**Releases**](https://github.com/Masterllgod/naruto-storm-generations-port-nativo/releases/latest) page and install it. You may need to allow *"install apps from unknown sources"*.
+2. Copy the game folder to your phone, for example `Internal storage/Games/Naruto Storm Generations`.
+3. Open the app and tap **CHOOSE FOLDER** (**ESCOLHER PASTA**).
+4. Grant **access to all files**: the game reads its data straight from the folder, without copying anything.
+5. Choose the folder that contains `default.xex`.
+6. Adjust the settings and tap **PLAY** (**JOGAR**) 🏜️
 
 ### 🖥️ PC (Windows)
 
-1. Baixe o **`.zip` do Windows** na página de [**Releases**](../../releases/latest) e extraia numa pasta.
-2. Abra **`NarutoStormGenerations.exe`**.
-3. Clique em **ESCOLHER PASTA** e escolha a pasta do jogo, a que contém o `default.xex`.
-4. Ajuste as configurações e clique em **JOGAR** (ou aperte Enter).
+1. Download the [**English Windows `.zip`**](windows/NarutoStormGenerations-v0.3.5-windows-x64-english.zip) and extract it to a folder. It is based on v0.3.5, the most recent PC build; the Portuguese original is in the [v0.3.5 release](https://github.com/Masterllgod/naruto-storm-generations-port-nativo/releases/tag/v0.3.5).
+2. Open **`NarutoStormGenerations.exe`**.
+3. Click **CHOOSE FOLDER** and pick the game folder, the one that contains `default.xex`. The app cannot open an `.iso`: extract it first.
+4. Adjust the settings and click **PLAY**, or press Enter.
 
-As configurações, os saves e o cache de shaders ficam na pasta onde você extraiu o port (`naruto.ini`, `data/`, `cache/`), não na pasta do jogo.
+Settings, saves and the shader cache are stored in the folder where you extracted the port (`naruto.ini`, `data/`, `cache/`), not in the game folder.
 
 > [!TIP]
-> Na primeira vez que cada cena aparece, o jogo compila shaders e pode engasgar um pouco. Nas próximas vezes eles já ficam salvos.
+> The first time each scene appears, the game compiles shaders and may stutter a little. After that they are already saved.
 
-## ⚙️ Configurações
+## ⚙️ Settings
 
-| Opção | O que faz | Impacto no desempenho |
+| Option | What it does | Performance impact |
 |---|---|---|
-| **Resolução 360p / 480p** | Renderiza com menos pixels (480p é o padrão) | 🟢 Mais FPS: ideal para celulares mais fracos |
-| **Resolução 720p** | Resolução original do Xbox 360 | ⚪ Médio |
-| **Resolução 900p** | Quase a nitidez do 1080p com bem menos pixels (1600x900) | 🟡 Ponto de equilíbrio para celulares fortes |
-| **Resolução 1080p** | Imagem mais nítida na tela do celular | 🟠 Pesa um pouco a mais |
-| **Resolução 2K / 4K** | Renderiza com 4x a 9x mais pixels | 🔴 Bem mais pesado |
-| **FPS: 20 / 24 / 30** | Limite de quadros por segundo (30 é o do jogo) | 🟢 20 e 24 deixam o aparelho mais folgado |
-| **Tela: 16:9 / Esticar** | Mantém a proporção original ou estica para a tela toda | ⚪ Nenhum |
-| **Antisserrilhado: FXAA / FXAA+** | Suaviza as bordas serrilhadas | 🟠 Pesa um pouco a mais |
-| **Escala na tela: FSR / CAS** | Amplia a imagem com mais nitidez (AMD FidelityFX) | 🟠 Pesa um pouco a mais |
-| **⚡ Modo desempenho** | Sem sombras e sem antisserrilhado, na resolução que você escolher | 🟢 Mais leve |
-| **Brilho: Normal / +1 / +2** | Clareia os tons médios sem estourar o branco nem o preto | ⚪ Nenhum |
-| **Painel de FPS** | Mostra FPS, resolução, CPU, GPU e RAM | ⚪ Quase nenhum |
-| **MAPEAR** | Troca os botões do **Controle 1** e do **Controle 2** (opcional) | ⚪ Nenhum |
-| **Driver da GPU** (só Snapdragon) | Usa o driver do sistema ou um driver **Turnip** importado (`.zip` no formato AdrenoTools) | Depende do aparelho e do driver |
+| **Resolution (Resolução) 360p / 480p** | Renders fewer pixels (480p is the default) | 🟢 More FPS: ideal for weaker phones |
+| **Resolution 720p** | The Xbox 360's original resolution | ⚪ Medium |
+| **Resolution 900p** | Nearly as sharp as 1080p with far fewer pixels (1600x900) | 🟡 A good balance for powerful phones |
+| **Resolution 1080p** | Sharper image on the phone screen | 🟠 Slightly heavier |
+| **Resolution 2K / 4K** | Renders 4x to 9x more pixels | 🔴 Much heavier |
+| **FPS: 20 / 24 / 30** | Frames-per-second limit (30 is the game's own) | 🟢 20 and 24 give the device more headroom |
+| **Screen (Tela): 16:9 / Stretch (Esticar)** | Keeps the original aspect ratio or stretches to fill the screen | ⚪ None |
+| **Anti-aliasing (Antisserrilhado): FXAA / FXAA+** | Smooths jagged edges | 🟠 Slightly heavier |
+| **Screen scaling (Escala na tela): FSR / CAS** | Upscales the image with more sharpness (AMD FidelityFX) | 🟠 Slightly heavier |
+| **⚡ Performance mode (Modo desempenho)** | No shadows and no anti-aliasing, at the resolution you choose | 🟢 Lighter |
+| **Brightness (Brilho): Normal / +1 / +2** | Brightens the midtones without blowing out whites or blacks | ⚪ None |
+| **FPS panel (Painel de FPS)** | Shows FPS, resolution, CPU, GPU and RAM | ⚪ Almost none |
+| **MAP (MAPEAR)** | Changes the buttons for **Controller 1** and **Controller 2** (optional) | ⚪ None |
+| **GPU driver (Driver da GPU)** (Snapdragon only) | Uses the system driver or an imported **Turnip** driver (`.zip` in AdrenoTools format) | Depends on the device and driver |
 
 > [!NOTE]
-> Se o FPS cair, ligue o **⚡ Modo desempenho**, ou use **Antisserrilhado: Off** e **Escala: Normal** e baixe a resolução.
+> If the FPS drops, turn on **⚡ Performance mode**, or use **Anti-aliasing: Off** and **Scaling: Normal** and lower the resolution.
 
-## 🎮 Controles
+## 🎮 Controls
 
-- **Andar:** encoste o dedo na área do analógico (por padrão, a **metade esquerda** da tela). O analógico aparece ali e segue o dedo.
-- **Botões:** losango igual ao do controle (Y em cima, X à esquerda, B à direita, A embaixo), cada um com um selo colorido da letra (A verde, B vermelho, X azul, Y amarelo), porque as dicas do jogo falam "aperte B".
+- **Move:** touch the analog stick area (by default, the **left half** of the screen). The stick appears there and follows your finger.
+- **Buttons:** a diamond just like the controller's (Y on top, X on the left, B on the right, A on the bottom), each with a colored letter badge (A green, B red, X blue, Y yellow), because the game's prompts say things like "press B".
 
-| Botão | Na luta |
+| Button | In a fight |
 |---|---|
-| B (o maior) | Ataque |
-| A | Pular |
-| X | Ferramentas ninja |
+| B (the largest) | Attack |
+| A | Jump |
+| X | Ninja tools |
 | Y | Chakra |
-| RT | Defesa |
-| LT | Substituição |
-| LB / RB | Chamar os suportes |
-| DESPERTAR (覚) | Analógico direito para o lado (despertar) |
-| JUTSU / OUGI / AVANÇO (atalhos) | Y B / Y Y B / Y A |
-| Direcional ↑ ↓ ← → | Itens |
-| SELECT / START | Menu / pausa |
+| RT | Guard |
+| LT | Substitution |
+| LB / RB | Call supports |
+| AWAKENING (DESPERTAR, 覚) | Right stick to the side (awakening) |
+| JUTSU / OUGI (secret jutsu) / DASH (AVANÇO) shortcuts | Y B / Y Y B / Y A |
+| D-pad ↑ ↓ ← → | Items |
+| SELECT / START | Menu / pause |
 
-- **Emblema do Shadow** (canto da tela): toque para abrir **Editar botões** (arraste os botões; "Tamanho" sem botão escolhido muda todos de uma vez, com um botão escolhido muda só ele) ou ligar **Toque + controle**.
-- **Controle físico:** controles Bluetooth e USB compatíveis com Android são reconhecidos automaticamente e os botões da tela somem enquanto ele estiver ligado.
-- **Dois controles:** o primeiro que conecta é o jogador 1, o segundo é o jogador 2. Na tela **MAPEAR** do menu, escolha **Controle 1** ou **Controle 2** e toque numa ação para trocar o botão daquele controle.
+- **Shadow emblem** (corner of the screen): tap it to open **Edit buttons** (**Editar botões**), where you drag the buttons ("Size" (**Tamanho**) with no button selected resizes them all at once; with one selected it resizes only that one), or to turn on **Touch + controller** (**Toque + controle**).
+- **Physical controller:** Android-compatible Bluetooth and USB controllers are recognized automatically, and the on-screen buttons disappear while one is connected.
+- **Two controllers:** the first to connect is player 1, the second is player 2. On the menu's **MAP** (**MAPEAR**) screen, choose **Controller 1** (**Controle 1**) or **Controller 2** (**Controle 2**) and tap an action to change that controller's button.
 
 ### 🖥️ PC
 
-Controles de Xbox e PlayStation funcionam direto. No teclado:
+Xbox and PlayStation controllers work out of the box. On the keyboard:
 
-| Tecla | Botão | Tecla | Botão |
+| Key | Button | Key | Button |
 |---|---|---|---|
-| **W A S D** | Analógico esquerdo | **Setas** | Analógico direito |
-| **I J K L** | Direcional | **Enter** / **Tab** | START / BACK |
-| **Espaço** | A | **E** | B |
+| **W A S D** | Left stick | **Arrow keys** | Right stick |
+| **I J K L** | D-pad | **Enter** / **Tab** | START / BACK |
+| **Space** | A | **E** | B |
 | **Q** | X | **F** | Y |
 | **1** / **3** | LB / RB | **Z** / **C** | LT / RT |
-| **Ctrl esq. / dir.** | Apertar os analógicos | **F11** / **Alt+Enter** | Tela cheia |
+| **Left / right Ctrl** | Press the sticks | **F11** / **Alt+Enter** | Fullscreen |
 
-## ❓ Perguntas frequentes
+## ❓ Frequently asked questions
 
 <details>
-<summary><b>O jogo fecha ao abrir / tela preta</b></summary>
+<summary><b>The game closes on launch / black screen</b></summary>
 
-- Confira se o `default.xex` bate com o hash acima.
-- Confira se a permissão de **acesso a todos os arquivos** foi dada.
-- Confira se a pasta escolhida é a que contém o `default.xex`, e não uma pasta acima dela.
-- Se você trocou o **Driver da GPU**, volte para **Sistema**.
+- Check that your `default.xex` matches the hash above.
+- Check that the **access to all files** permission was granted.
+- Check that the folder you chose is the one that contains `default.xex`, not a folder above it.
+- If you changed the **GPU driver**, go back to **System** (**Sistema**).
 
 </details>
 
 <details>
-<summary><b>Dá para jogar a 60 FPS?</b></summary>
+<summary><b>Can I play at 60 FPS?</b></summary>
 
-Não. O jogo original conta o tempo em quadros, travado em 30 por segundo: a 60 ele simplesmente roda duas vezes mais rápido. 30 FPS estáveis é o mesmo do Xbox 360.
-
-</details>
-
-<details>
-<summary><b>Qual driver Turnip usar? Funciona no meu Mali?</b></summary>
-
-A opção **Driver da GPU** só aparece em celulares **Snapdragon** (Adreno): os drivers Turnip são feitos para eles. Importe um `.zip` no formato do AdrenoTools pelo próprio menu. Se o jogo fechar com um driver novo, o menu oferece voltar para o driver do sistema. Em celulares com GPU Mali o jogo usa sempre o driver do sistema.
+No. The original game counts time in frames, locked at 30 per second: at 60 it simply runs twice as fast. A stable 30 FPS is the same as on the Xbox 360.
 
 </details>
 
 <details>
-<summary><b>Funciona com a versão europeia (PAL) ou de outro disco?</b></summary>
+<summary><b>Which Turnip driver should I use? Does it work on my Mali?</b></summary>
 
-A versão testada é a **norte-americana (NTSC-U)**. O código foi recompilado a partir desse `default.xex`, então outro disco só funciona se o `default.xex` dele for **idêntico** (mesmo SHA-1 da tabela). Se o hash for diferente, não funciona.
-
-</details>
-
-<details>
-<summary><b>Funciona em celulares 32 bits ou x86? E em Linux ou macOS?</b></summary>
-
-Não. Por enquanto só Android arm64-v8a e Windows x64.
+The **GPU driver** option only appears on **Snapdragon** (Adreno) phones: Turnip drivers are made for them. Import a `.zip` in AdrenoTools format from the menu itself. If the game closes with a new driver, the menu offers to go back to the system driver. On phones with a Mali GPU, the game always uses the system driver.
 
 </details>
 
 <details>
-<summary><b>O código-fonte está disponível?</b></summary>
+<summary><b>Does it work with the European (PAL) version or another disc?</b></summary>
 
-Não. Este é um projeto de código fechado. Os componentes de código aberto usados estão listados abaixo, com as respectivas licenças.
+The tested version is the **North American one (NTSC-U)**. The code was recompiled from that `default.xex`, so another disc only works if its `default.xex` is **identical** (same SHA-1 as in the table). If the hash is different, it does not work.
 
 </details>
 
-## 🙏 Créditos
+<details>
+<summary><b>Does it work on 32-bit or x86 phones? What about Linux or macOS?</b></summary>
 
-Este projeto só foi possível graças a estes projetos de código aberto:
+No. For now, only Android arm64-v8a and Windows x64.
 
-- [**XenonRecomp**](https://github.com/hedge-dev/XenonRecomp): recompilador estático de PowerPC (Xbox 360)
-- [**Xenia Canary**](https://github.com/xenia-canary/xenia-canary): referência do hardware do Xbox 360 e base do backend Vulkan
-- [**SDL 3**](https://github.com/libsdl-org/SDL): janela, entrada e áudio
-- [**FFmpeg**](https://ffmpeg.org): decodificação de áudio XMA
-- [**AMD FidelityFX FSR / CAS**](https://github.com/GPUOpen-Effects): escala e nitidez
-- [**AMD FidelityFX SDK**](https://github.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK) (MIT): fluxo óptico e interpolação da geração de quadros
-- [**libadrenotools**](https://github.com/bylaws/libadrenotools): drivers de GPU customizados no Android
+</details>
 
-As licenças completas estão em [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) e também dentro do app, no link **"Licenças"** do menu.
+<details>
+<summary><b>Is the source code available?</b></summary>
 
-## ⚖️ Aviso legal
+No. This is a closed-source project. The open-source components it uses are listed below, with their respective licenses.
 
-Este é um projeto de fãs, **sem fins lucrativos**, sem nenhuma ligação com a Bandai Namco, a CyberConnect2, a VIZ Media, Masashi Kishimoto ou a Microsoft. *Naruto* e *Naruto Shippuden: Ultimate Ninja Storm Generations* são marcas e obras de seus respectivos donos.
+</details>
 
-O APK **não inclui** arquivos, vídeos, sons ou texturas do jogo: é preciso ter a sua própria cópia original. Não peça nem compartilhe arquivos do jogo nas issues.
+## 🙏 Credits
+
+This project was only possible thanks to these open-source projects:
+
+- [**XenonRecomp**](https://github.com/hedge-dev/XenonRecomp): static recompiler for PowerPC (Xbox 360)
+- [**Xenia Canary**](https://github.com/xenia-canary/xenia-canary): Xbox 360 hardware reference and basis of the Vulkan backend
+- [**SDL 3**](https://github.com/libsdl-org/SDL): windowing, input and audio
+- [**FFmpeg**](https://ffmpeg.org): XMA audio decoding
+- [**AMD FidelityFX FSR / CAS**](https://github.com/GPUOpen-Effects): scaling and sharpening
+- [**AMD FidelityFX SDK**](https://github.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK) (MIT): optical flow and interpolation for frame generation
+- [**libadrenotools**](https://github.com/bylaws/libadrenotools): custom GPU drivers on Android
+
+The full licenses are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and also inside the app, under the **"Licenses"** (**"Licenças"**) link in the menu.
+
+## ⚖️ Legal notice
+
+This is a **non-profit** fan project with no connection to Bandai Namco, CyberConnect2, VIZ Media, Masashi Kishimoto or Microsoft. *Naruto* and *Naruto Shippuden: Ultimate Ninja Storm Generations* are trademarks and works of their respective owners.
+
+The APK **does not include** any game files, videos, sounds or textures: you must have your own original copy. Do not ask for or share game files in the issues.
 
 ---
 
 <div align="center">
-Feito com 🧡 e muita areia.
+Made with 🧡 and a lot of sand.
 </div>

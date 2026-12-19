@@ -1,19 +1,19 @@
-# Avisos de terceiros (Third-party notices)
+# Third-party notices
 
-Este app usa os componentes de código aberto abaixo. O mesmo texto está dentro do app, no link **"Licenças"** do menu inicial.
+This app uses the open-source components below. The same text is inside the app, under the **"Licenses"** (**"Licenças"**) link in the start menu.
 
-**FFmpeg (LGPL 2.1+):** o FFmpeg fica numa biblioteca separada (`lib/arm64-v8a/libffmpeg.so` dentro do APK e `libffmpeg.dll` no pacote de PC) e pode ser substituído. O código-fonte usado é o fork do projeto Xenia: [has207/FFmpeg @ `d980192`](https://github.com/has207/FFmpeg/tree/d980192e175e6ff95bcd287af77e16fcb6597974), com a configuração de [xenia-canary/third_party/ffmpeg-xenia](https://github.com/xenia-canary/xenia-canary/tree/canary_experimental/third_party).
+**FFmpeg (LGPL 2.1+):** FFmpeg is kept in a separate library (`lib/arm64-v8a/libffmpeg.so` inside the APK and `libffmpeg.dll` in the PC package) and can be replaced. The source code used is the Xenia project's fork: [has207/FFmpeg @ `d980192`](https://github.com/has207/FFmpeg/tree/d980192e175e6ff95bcd287af77e16fcb6597974), with the configuration from [xenia-canary/third_party/ffmpeg-xenia](https://github.com/xenia-canary/xenia-canary/tree/canary_experimental/third_party).
 
-**libadrenotools (BSD-2):** usada só no Android, para carregar drivers de GPU customizados (Turnip) em aparelhos Snapdragon: [bylaws/libadrenotools](https://github.com/bylaws/libadrenotools).
+**libadrenotools (BSD-2):** used only on Android, to load custom GPU drivers (Turnip) on Snapdragon devices: [bylaws/libadrenotools](https://github.com/bylaws/libadrenotools).
 
 ```
-Componentes de código aberto usados neste app
+Open-source components used in this app
 
-FFmpeg (libavcodec, libavutil) - GNU Lesser General Public License 2.1 ou posterior.
-O FFmpeg fica numa biblioteca separada (lib/arm64-v8a/libffmpeg.so dentro do APK) e pode ser
-trocado por outra versão compilada a partir do código-fonte do FFmpeg (https://ffmpeg.org),
-usado aqui na versão adaptada pelo projeto Xenia (https://github.com/xenia-canary/FFmpeg).
-O texto da licença está no fim deste arquivo.
+FFmpeg (libavcodec, libavutil) - GNU Lesser General Public License 2.1 or later.
+FFmpeg is kept in a separate library (lib/arm64-v8a/libffmpeg.so inside the APK) and can be
+replaced with another version built from the FFmpeg source code (https://ffmpeg.org),
+used here in the version adapted by the Xenia project (https://github.com/xenia-canary/FFmpeg).
+The license text is at the end of this file.
 
 ============================================================
 Xenia (Xenia Canary)
@@ -1250,7 +1250,7 @@ NVIDIA HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 */
 
 ============================================================
-libadrenotools e linkernsbypass (drivers de GPU customizados)
+libadrenotools and linkernsbypass (custom GPU drivers)
 ============================================================
 BSD 2-Clause License
 
@@ -1277,7 +1277,7 @@ CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-(O linkernsbypass, parte da libadrenotools, tem a mesma licença e o mesmo autor.)
+(linkernsbypass, part of libadrenotools, has the same license and the same author.)
 
 ============================================================
 AMD FidelityFX Super Resolution
